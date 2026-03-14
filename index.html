@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Shield: Defend the Digital Nation</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #030b16;
+  --bg2: #061422;
+  --bg3: #0c1f35;
+  --bg4: #0f2540;
+  --cyan: #00e5ff;
+  --cyan2: #00b4d8;
+  --green: #00ff9d;
+  --green2: #00cc7a;
+  --red: #ff2d55;
+  --amber: #ffcc00;
+  --purple: #b44fff;
+  --text: #d6eaf8;
+  --text-dim: #4a7090;
+  --border: rgba(0,229,255,0.12);
+  --border2: rgba(0,229,255,0.25);
+  --gc: 0 0 30px rgba(0,229,255,0.5);
+  --gg: 0 0 30px rgba(0,255,157,0.5);
+  --gr: 0 0 30px rgba(255,45,85,0.5);
+  --ga: 0 0 25px rgba(255,204,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-size:18px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── animated hex-grid bg ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:
+    radial-gradient(circle at 20% 50%, rgba(0,180,216,0.06) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(0,255,157,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 60% 80%, rgba(180,79,255,0.04) 0%, transparent 40%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.025) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── screens ── */
+.screen{display:none;position:relative;z-index:1}
+.screen.active{display:flex;flex-direction:column;align-items:center;min-height:100vh}
+
+/* ═══════════════════════ LANDING ═══════════════════════ */
+#screen-landing{
+  justify-content:center;padding:2rem 1.5rem;text-align:center;
+}
+.landing-hero{
+  width:100%;max-width:900px;
+  background:linear-gradient(135deg,rgba(0,229,255,0.04) 0%,rgba(0,255,157,0.03) 100%);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:3rem 2rem;
+  margin-bottom:2rem;
+  position:relative;overflow:hidden;
+}
+.landing-hero::before{
+  content:'';position:absolute;top:-2px;left:10%;right:10%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,var(--cyan),var(--green),transparent);
+  border-radius:2px;
+}
+
+.shield-svg-wrap{
+  display:flex;justify-content:center;margin-bottom:1.5rem;
+}
+.shield-svg-wrap svg{
+  filter:drop-shadow(0 0 25px rgba(0,229,255,0.7)) drop-shadow(0 0 50px rgba(0,229,255,0.3));
+  animation:shieldPulse 3s ease-in-out infinite;
+}
+@keyframes shieldPulse{
+  0%,100%{filter:drop-shadow(0 0 20px rgba(0,229,255,0.7)) drop-shadow(0 0 50px rgba(0,229,255,0.3));}
+  50%{filter:drop-shadow(0 0 40px rgba(0,229,255,1)) drop-shadow(0 0 80px rgba(0,229,255,0.5));}
+}
+
+.game-title{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(2.2rem,6vw,4rem);
+  font-weight:900;
+  color:var(--cyan);
+  text-shadow:0 0 30px rgba(0,229,255,0.6);
+  letter-spacing:0.06em;
+  line-height:1;
+  margin-bottom:0.4rem;
+}
+.game-subtitle{
+  font-family:'Share Tech Mono',monospace;
+  font-size:1rem;
+  color:var(--text-dim);
+  letter-spacing:0.4em;
+  text-transform:uppercase;
+  margin-bottom:2.5rem;
+}
+
+/* level preview cards */
+.levels-strip{
+  display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;
+  margin-bottom:2.5rem;
+}
+.lv-chip{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:0.5rem 0.9rem;
+  font-size:0.85rem;
+  font-family:'Share Tech Mono',monospace;
+  color:var(--text-dim);
+  transition:all 0.3s;
+  cursor:default;
+}
+.lv-chip span{color:var(--cyan);font-size:0.72rem;display:block;margin-bottom:2px;}
+.lv-chip:hover{border-color:var(--cyan);color:var(--text);background:var(--bg4);}
+
+/* name input */
+.name-box{
+  background:var(--bg3);
+  border:1px solid var(--border2);
+  border-radius:12px;
+  padding:1.75rem 2rem;
+  max-width:460px;width:100%;
+  margin:0 auto 1.5rem;
+}
+.name-box label{
+  display:block;
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.85rem;color:var(--cyan);
+  letter-spacing:0.2em;text-transform:uppercase;
+  margin-bottom:0.8rem;
+}
+.name-box input{
+  width:100%;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:8px;
+  color:var(--text);
+  font-family:'Share Tech Mono',monospace;
+  font-size:1.2rem;
+  padding:0.8rem 1rem;
+  outline:none;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.name-box input:focus{border-color:var(--cyan);box-shadow:var(--gc);}
+.name-box input::placeholder{color:var(--text-dim);}
+
+.btn-row{display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;}
+
+.btn-primary{
+  background:transparent;
+  border:2px solid var(--cyan);
+  color:var(--cyan);
+  font-family:'Orbitron',monospace;
+  font-size:1rem;font-weight:700;
+  letter-spacing:0.15em;
+  padding:0.9rem 2.5rem;
+  border-radius:8px;
+  cursor:pointer;
+  text-transform:uppercase;
+  transition:all 0.3s;
+  position:relative;overflow:hidden;
+}
+.btn-primary::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(0,229,255,0);
+  transition:background 0.3s;
+}
+.btn-primary:hover{box-shadow:var(--gc);background:rgba(0,229,255,0.07);}
+.btn-primary.green{border-color:var(--green);color:var(--green);}
+.btn-primary.green:hover{box-shadow:var(--gg);background:rgba(0,255,157,0.07);}
+
+.btn-ghost{
+  background:transparent;border:1px solid var(--text-dim);color:var(--text-dim);
+  font-family:'Share Tech Mono',monospace;font-size:0.9rem;
+  padding:0.7rem 1.5rem;border-radius:8px;cursor:pointer;
+  letter-spacing:0.1em;text-transform:uppercase;
+  transition:all 0.3s;
+}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+
+.info-strip{
+  font-family:'Share Tech Mono',monospace;
+  font-size:0.8rem;color:var(--text-dim);
+  letter-spacing:0.1em;margin-top:1.2rem;
+  display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;
+}
+.info-strip span{color:var(--cyan);}
+
+/* ═══════════════════════ GAME HEADER ═══════════════════════ */
+.game-header{
+  width:100%;
+  background:rgba(6,20,34,0.95);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border2);
+  padding:0.8rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;position:sticky;top:0;z-index:100;
+}
+.hdr-level{
+  font-family:'Orbitron',monospace;font-size:0.78rem;color:var(--cyan);letter-spacing:0.1em;
+}
+.hdr-level small{display:block;color:var(--text-dim);font-size:0.65rem;margin-bottom:3px;}
+.lives-row{display:flex;gap:5px;align-items:center;}
+.heart-icon{width:24px;height:24px;transition:all 0.4s;}
+.heart-icon.lost{opacity:0.15;filter:grayscale(1);}
+.hdr-score{
+  font-family:'Orbitron',monospace;font-size:1rem;color:var(--green);text-align:right;
+  text-shadow:0 0 15px rgba(0,255,157,0.4);
+}
+.hdr-score small{display:block;color:var(--text-dim);font-size:0.65rem;font-family:'Share Tech Mono',monospace;}
+
+/* ═══════════════════════ LEVEL INTRO ═══════════════════════ */
+#screen-level-intro{justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.intro-card{
+  background:var(--bg2);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  max-width:640px;width:100%;
+  overflow:hidden;
+  animation:fadeUp 0.5s ease;
+}
+.intro-img{
+  width:100%;height:240px;object-fit:cover;
+  border-bottom:2px solid var(--border2);
+  display:block;
+}
+.intro-body{padding:2.5rem 2rem;}
+.intro-lvnum{
+  font-family:'Share Tech Mono',monospace;font-size:0.85rem;
+  color:var(--cyan);letter-spacing:0.3em;text-transform:uppercase;margin-bottom:0.5rem;
+}
+.intro-name{
+  font-family:'Orbitron',monospace;
+  font-size:clamp(1.4rem,4vw,2.2rem);font-weight:700;
+  margin-bottom:1rem;line-height:1.2;
+}
+.intro-desc{font-size:1.1rem;color:var(--text-dim);line-height:1.7;margin-bottom:2rem;}
+
+/* ═══════════════════════ QUIZ ═══════════════════════ */
+#screen-quiz{padding:0;align-items:stretch;}
+.quiz-wrap{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:1.5rem 1.25rem 2.5rem;
+  max-width:860px;margin:0 auto;width:100%;
+}
+
+/* Progress */
+.prog-wrap{width:100%;height:5px;background:var(--bg3);border-radius:3px;margin-bottom:1.5rem;overflow:hidden;}
+.prog-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  border-radius:3px;transition:width 0.6s ease;
+}
+
+/* Meta row */
+.q-meta{
+  display:flex;justify-content:space-between;align-items:center;
+  width:100%;margin-bottom:1.25rem;
+}
+.q-counter{font-family:'Share Tech Mono',monospace;font-size:0.95rem;color:var(--text-dim);}
+.diff-pill{
+  padding:4px 14px;border-radius:20px;font-size:0.8rem;
+  font-family:'Share Tech Mono',monospace;letter-spacing:0.1em;text-transform:uppercase;
+}
+.diff-easy{background:rgba(0,255,157,0.12);color:var(--green);border:1px solid rgba(0,255,157,0.3);}
+.diff-medium{background:rgba(255,204,0,0.12);color:var(--amber);border:1px solid rgba(255,204,0,0.3);}
+.diff-hard{background:rgba(255,45,85,0.12);color:var(--red);border:1px solid rgba(255,45,85,0.3);}
+
+/* TIMER */
+.timer-wrap{
+  width:100%;margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:1rem;
+}
+.timer-ring-wrap{position:relative;width:56px;height:56px;flex-shrink:0;}
+.timer-ring-wrap svg{position:absolute;top:0;left:0;transform:rotate(-90deg);}
+.timer-ring-bg{fill:none;stroke:var(--bg3);stroke-width:5;}
+.timer-ring-progress{
+  fill:none;stroke-width:5;
+  stroke-linecap:round;
+  transition:stroke-dashoffset 0.1s linear, stroke 0.5s;
+}
+.timer-num{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:'Orbitron',monospace;font-size:1rem;font-weight:700;
+  color:var(--cyan);
+}
+.timer-bar-track{
+  flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden;
+}
+.timer-bar-fill{
+  height:100%;border-radius:4px;
+  background:linear-gradient(90deg,var(--green),var(--cyan));
+  transition:width 0.1s linear,background 0.5s;
+}
+
+/* Question image */
+.q-img-wrap{
+  width:100%;border-radius:14px;overflow:hidden;
+  margin-bottom:1.25rem;
+  border:1px solid var(--border);
+  position:relative;
+}
+.q-img{width:100%;height:220px;object-fit:cover;display:block;}
+.q-img-tag{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(3,11,22,0.9));
+  padding:1.5rem 1rem 0.75rem;
+  font-family:'Share Tech Mono',monospace;font-size:0.75rem;
+  color:var(--text-dim);letter-spacing:0.1em;text-transform:uppercase;
+}
+
+/* Question card */
+.q-card{
+  background:var(--bg2);border:1px solid var(--border2);
+  border-radius:14px;padding:1.75rem;width:100%;
+  margin-bottom:1.25rem;
+  animation:fadeUp 0.4s ease;
+}
+.q-text{
+  font-size:1.25rem;font-weight:600;line-height:1.6;color:var(--text);
+}
+
+/* Options */
+.opts-grid{display:grid;gap:0.75rem;width:100%;}
+.opt-btn{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:1.1rem 1.25rem;
+  text-align:left;cursor:pointer;
+  font-family:'Rajdhani',sans-serif;
+  font-size:1.1rem;font-weight:500;
+  color:var(--text);
+  transition:all 0.2s;
+  display:flex;align-items:center;gap:1rem;
+  animation:fadeUp 0.3s ease both;
+  position:relative;overflow:hidden;
+}
+.opt-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(0,229,255,0.06),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.opt-btn:nth-child(1){animation-delay:0.04s;}
+.opt-btn:nth-child(2){animation-delay:0.09s;}
+.opt-btn:nth-child(3){animation-delay:0.14s;}
+.opt-btn:nth-child(4){animation-delay:0.19s;}
+.opt-btn:hover:not(:disabled){border-color:var(--cyan);transform:translateX(5px);}
+.opt-btn:hover:not(:disabled)::before{opacity:1;}
+.opt-letter{
+  font-family:'Orbitron',monospace;font-size:0.8rem;font-weight:700;
+  color:var(--cyan);
+  width:34px;height:34px;
+  border:1px solid rgba(0,229,255,0.3);border-radius:6px;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  transition:all 0.2s;
+}
+.opt-btn.correct{border-color:var(--green);background:rgba(0,255,157,0.07);box-shadow:var(--gg);}
+.opt-btn.correct .opt-letter{background:var(--green);color:var(--bg);border-color:var(--green);}
+.opt-btn.wrong{border-color:var(--red);background:rgba(255,45,85,0.07);box-shadow:var(--gr);}
+.opt-btn.wrong .opt-letter{background:var(--red);color:white;border-color:var(--red);}
+.opt-btn:disabled{cursor:default;transform:none!important;}
+
+/* Feedback */
+.feedback{
+  width:100%;border-radius:10px;padding:1.1rem 1.25rem;
+  font-size:1.05rem;line-height:1.7;
+  display:none;animation:fadeUp 0.3s ease;
+  margin-bottom:1rem;
+}
+.feedback.vis{display:block;}
+.feedback.ok{background:rgba(0,255,157,0.06);border-left:4px solid var(--green);color:var(--text);}
+.feedback.err{background:rgba(255,45,85,0.06);border-left:4px solid var(--red);}
+.feedback strong{font-weight:700;}
+
+.next-wrap{display:none;justify-content:center;margin-top:0.5rem;}
+.next-wrap.vis{display:flex;}
+
+/* Timeout banner */
+.timeout-banner{
+  background:rgba(255,204,0,0.1);border:1px solid rgba(255,204,0,0.3);
+  border-radius:10px;padding:1rem 1.25rem;
+  color:var(--amber);font-size:1.05rem;font-weight:600;
+  width:100%;margin-bottom:1rem;text-align:center;
+  display:none;
+}
+.timeout-banner.vis{display:block;}
+
+/* ═══════════════════════ LEVEL COMPLETE ═══════════════════════ */
+#screen-level-complete{justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.complete-card{
+  background:var(--bg2);border:1px solid rgba(0,255,157,0.25);
+  border-radius:20px;max-width:520px;width:100%;
+  overflow:hidden;animation:fadeUp 0.5s ease;
+}
+.complete-img{width:100%;height:200px;object-fit:cover;border-bottom:2px solid rgba(0,255,157,0.2);}
+.complete-body{padding:2.5rem 2rem;}
+.complete-title{
+  font-family:'Orbitron',monospace;font-size:1.6rem;font-weight:700;
+  color:var(--green);text-shadow:var(--gg);margin-bottom:0.5rem;
+}
+.stars{font-size:2.2rem;letter-spacing:0.4rem;margin:1rem 0;}
+.breakdown{
+  background:var(--bg3);border-radius:10px;padding:1.1rem;margin:1.5rem 0;text-align:left;
+}
+.bd-row{
+  display:flex;justify-content:space-between;
+  font-family:'Share Tech Mono',monospace;font-size:0.95rem;
+  padding:0.4rem 0;border-bottom:1px solid var(--border);
+}
+.bd-row:last-child{border:none;}
+.bd-row .val{color:var(--cyan);}
+
+/* ═══════════════════════ GAME OVER ═══════════════════════ */
+#screen-gameover{justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.go-card{
+  background:var(--bg2);border:1px solid rgba(255,45,85,0.3);
+  border-radius:20px;max-width:500px;width:100%;
+  overflow:hidden;animation:fadeUp 0.5s ease;
+}
+.go-img{width:100%;height:200px;object-fit:cover;border-bottom:2px solid rgba(255,45,85,0.2);}
+.go-body{padding:2.5rem 2rem;}
+.go-title{
+  font-family:'Orbitron',monospace;font-size:2rem;font-weight:900;
+  color:var(--red);text-shadow:var(--gr);margin-bottom:0.5rem;
+}
+
+/* ═══════════════════════ WIN ═══════════════════════ */
+#screen-win{justify-content:center;padding:2rem 1.5rem;text-align:center;}
+.win-card{
+  background:var(--bg2);border:1px solid rgba(0,255,157,0.3);
+  border-radius:20px;max-width:580px;width:100%;
+  overflow:hidden;animation:fadeUp 0.5s ease;
+}
+.win-img{width:100%;height:220px;object-fit:cover;border-bottom:2px solid rgba(0,255,157,0.25);}
+.win-body{padding:2.5rem 2rem;}
+.win-title{
+  font-family:'Orbitron',monospace;font-size:clamp(1.3rem,4vw,2rem);font-weight:900;
+  color:var(--green);text-shadow:var(--gg);margin-bottom:0.5rem;
+}
+.win-score{
+  font-family:'Orbitron',monospace;font-size:3.5rem;font-weight:900;
+  color:var(--cyan);text-shadow:var(--gc);margin:1rem 0;
+}
+
+/* ═══════════════════════ LEADERBOARD ═══════════════════════ */
+#screen-leaderboard{padding:0;align-items:stretch;}
+.lb-hdr{
+  background:rgba(6,20,34,0.97);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border2);
+  padding:1.2rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;flex-shrink:0;
+}
+.lb-title{
+  font-family:'Orbitron',monospace;font-size:1.3rem;font-weight:700;
+  color:var(--cyan);text-shadow:var(--gc);
+}
+.lb-body{padding:1.5rem;max-width:760px;margin:0 auto;width:100%;}
+table.lb{width:100%;border-collapse:collapse;}
+table.lb th{
+  font-family:'Share Tech Mono',monospace;font-size:0.75rem;
+  color:var(--text-dim);letter-spacing:0.2em;text-transform:uppercase;
+  text-align:left;padding:0.5rem 1rem;border-bottom:1px solid var(--border2);
+}
+table.lb th:last-child{text-align:right;}
+.lb-row{border-bottom:1px solid var(--border);transition:background 0.2s;animation:fadeUp 0.3s ease both;}
+.lb-row:hover{background:rgba(0,229,255,0.03);}
+.lb-row td{padding:1rem 1rem;font-size:1rem;}
+.lb-row td:last-child{text-align:right;font-family:'Orbitron',monospace;color:var(--cyan);font-size:1.05rem;}
+.rank-1 .rn{color:#FFD700;font-weight:700;}
+.rank-2 .rn{color:#C0C0C0;font-weight:700;}
+.rank-3 .rn{color:#CD7F32;font-weight:700;}
+.rn{font-family:'Orbitron',monospace;font-size:0.9rem;color:var(--text-dim);width:36px;display:inline-block;}
+.pname{color:var(--text);}
+.lv-tag{
+  font-family:'Share Tech Mono',monospace;font-size:0.72rem;
+  padding:3px 8px;border-radius:4px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--text-dim);
+}
+.my-row{background:rgba(0,229,255,0.04)!important;}
+.my-row .pname{color:var(--cyan);}
+.empty-lb{text-align:center;padding:4rem;color:var(--text-dim);font-family:'Share Tech Mono',monospace;}
+
+/* ── animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+@keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-9px);}40%{transform:translateX(9px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+.shake{animation:shake 0.4s ease;}
+
+/* particles */
+.pt{position:fixed;width:7px;height:7px;border-radius:50%;pointer-events:none;z-index:9998;animation:ptfly 0.9s ease forwards;}
+@keyframes ptfly{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0);}}
+
+/* Scanlines */
+.scanlines{
+  position:fixed;inset:0;pointer-events:none;z-index:9997;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.02) 3px,rgba(0,0,0,0.02) 4px);
+}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+<div class="scanlines"></div>
+
+<!-- ═══════ LANDING ═══════ -->
+<div id="screen-landing" class="screen active">
+  <div class="landing-hero">
+    <div class="shield-svg-wrap">
+      <svg width="130" height="150" viewBox="0 0 130 150" fill="none">
+        <path d="M65 5 L120 28 L120 82 C120 115 65 145 65 145 C65 145 10 115 10 82 L10 28 Z" fill="rgba(0,229,255,0.07)" stroke="#00e5ff" stroke-width="2.5"/>
+        <path d="M65 20 L108 40 L108 82 C108 108 65 134 65 134 C65 134 22 108 22 82 L22 40 Z" fill="rgba(0,229,255,0.06)" stroke="rgba(0,229,255,0.25)" stroke-width="1.5"/>
+        <circle cx="65" cy="78" r="30" fill="none" stroke="rgba(0,229,255,0.15)" stroke-width="1" stroke-dasharray="5 5"/>
+        <text x="65" y="92" text-anchor="middle" font-family="Orbitron,monospace" font-size="36" font-weight="900" fill="#00e5ff">CS</text>
+        <path d="M40 58 L50 68 L72 46" stroke="#00ff9d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="game-title">CYBER SHIELD</div>
+    <div class="game-subtitle">Defend the Digital Nation</div>
+
+    <div class="levels-strip">
+      <div class="lv-chip"><span>LVL 1</span>Vulnerable Startup</div>
+      <div class="lv-chip"><span>LVL 2</span>Basic Firewall</div>
+      <div class="lv-chip"><span>LVL 3</span>SOC Established</div>
+      <div class="lv-chip"><span>LVL 4</span>Zero Trust</div>
+      <div class="lv-chip"><span>LVL 5</span>Cyber Resilient</div>
+    </div>
+
+    <div class="name-box">
+      <label>Enter your callsign</label>
+      <input type="text" id="nameInput" placeholder="Agent_007" maxlength="20" autocomplete="off">
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="startGame()">⚡ DEPLOY AGENT</button>
+      <button class="btn-ghost" onclick="showLB()">📊 LEADERBOARD</button>
+    </div>
+    <div class="info-strip">
+      <div><span>3</span> lives per run</div>
+      <div><span>5</span> levels to clear</div>
+      <div><span>7</span> questions each</div>
+      <div><span>30s</span> per question</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LEVEL INTRO ═══════ -->
+<div id="screen-level-intro" class="screen">
+  <div class="intro-card">
+    <img id="intro-img" class="intro-img" src="" alt="Level">
+    <div class="intro-body">
+      <div class="intro-lvnum" id="intro-lvnum">LEVEL 1</div>
+      <div class="intro-name" id="intro-name">Vulnerable Startup</div>
+      <div class="intro-desc" id="intro-desc">You're a fresh startup with zero security posture.</div>
+      <button class="btn-primary" onclick="beginLevel()">INITIATE LEVEL →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ QUIZ ═══════ -->
+<div id="screen-quiz" class="screen">
+  <div class="game-header">
+    <div class="hdr-level">
+      <small>CURRENT LEVEL</small>
+      <span id="hdr-lvl">Level 1</span>
+    </div>
+    <div class="lives-row" id="lives-row"></div>
+    <div class="hdr-score">
+      <small>SCORE</small>
+      <span id="hdr-score">0</span>
+    </div>
+  </div>
+
+  <div class="quiz-wrap">
+    <div class="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
+
+    <div class="q-meta">
+      <span class="q-counter" id="q-counter">Question 1 / 7</span>
+      <span class="diff-pill diff-easy" id="diff-pill">EASY</span>
+    </div>
+
+    <!-- TIMER -->
+    <div class="timer-wrap">
+      <div class="timer-ring-wrap">
+        <svg width="56" height="56" viewBox="0 0 56 56">
+          <circle class="timer-ring-bg" cx="28" cy="28" r="23"/>
+          <circle class="timer-ring-progress" id="timer-ring" cx="28" cy="28" r="23"
+            stroke-dasharray="144.5" stroke-dashoffset="0" stroke="#00e5ff"/>
+        </svg>
+        <div class="timer-num" id="timer-num">30</div>
+      </div>
+      <div class="timer-bar-track">
+        <div class="timer-bar-fill" id="timer-bar" style="width:100%"></div>
+      </div>
+    </div>
+
+    <div class="q-img-wrap" id="q-img-wrap">
+      <img class="q-img" id="q-img" src="" alt="Question visual">
+      <div class="q-img-tag" id="q-img-tag"></div>
+    </div>
+
+    <div class="q-card"><div class="q-text" id="q-text">Loading...</div></div>
+
+    <div class="opts-grid" id="opts-grid"></div>
+
+    <div class="timeout-banner" id="timeout-banner">⏰ TIME'S UP! — Half points deducted. Correct answer revealed.</div>
+    <div class="feedback" id="feedback"></div>
+    <div class="next-wrap" id="next-wrap">
+      <button class="btn-primary green" onclick="nextQ()">NEXT THREAT →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LEVEL COMPLETE ═══════ -->
+<div id="screen-level-complete" class="screen">
+  <div class="complete-card">
+    <img id="cmp-img" class="complete-img" src="" alt="Level complete">
+    <div class="complete-body">
+      <div class="complete-title">LEVEL SECURED ✓</div>
+      <div id="cmp-icon" style="font-size:2.5rem;margin:0.5rem 0"></div>
+      <div class="stars" id="stars">⭐⭐⭐</div>
+      <div class="breakdown" id="cmp-breakdown"></div>
+      <button class="btn-primary green" id="btn-next-lvl" onclick="goNext()">NEXT LEVEL →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ GAME OVER ═══════ -->
+<div id="screen-gameover" class="screen">
+  <div class="go-card">
+    <img class="go-img" src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=800&q=80" alt="Game over">
+    <div class="go-body">
+      <div style="font-size:3rem;margin-bottom:0.5rem">💀</div>
+      <div class="go-title">BREACHED</div>
+      <p style="color:var(--text-dim);margin:1rem 0;font-size:1.1rem;line-height:1.6" id="go-msg">All lives lost. The digital nation has fallen.</p>
+      <div class="breakdown" id="go-breakdown"></div>
+      <div class="btn-row" style="margin-top:1.5rem">
+        <button class="btn-primary" onclick="restartGame()">↺ RETRY MISSION</button>
+        <button class="btn-ghost" onclick="showLB()">LEADERBOARD</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ WIN ═══════ -->
+<div id="screen-win" class="screen">
+  <div class="win-card">
+    <img class="win-img" src="https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80" alt="Victory">
+    <div class="win-body">
+      <div style="font-size:3rem;margin-bottom:0.5rem">🏆</div>
+      <div class="win-title">CYBER RESILIENT ENTERPRISE ACHIEVED</div>
+      <div class="win-score" id="win-score">0</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:0.85rem;color:var(--green);margin-bottom:1.5rem;letter-spacing:0.1em">
+        MISSION COMPLETE · ALL 5 LEVELS CLEARED
+      </div>
+      <div class="breakdown" id="win-breakdown"></div>
+      <div class="btn-row" style="margin-top:1.5rem">
+        <button class="btn-primary" onclick="showLB()">📊 VIEW LEADERBOARD</button>
+        <button class="btn-ghost" onclick="restartGame()">PLAY AGAIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ LEADERBOARD ═══════ -->
+<div id="screen-leaderboard" class="screen">
+  <div class="lb-hdr">
+    <div class="lb-title">// LEADERBOARD</div>
+    <button class="btn-ghost" onclick="show('screen-landing')">← BACK</button>
+  </div>
+  <div class="lb-body" id="lb-content"></div>
+</div>
+
+<script>
+// ════════════════════ IMAGES ════════════════════
+const LEVEL_IMAGES = [
+  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80', // startup/office
+  'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=800&q=80', // firewall/server
+  'https://images.unsplash.com/photo-1551808525-51a94da548ce?w=800&q=80', // SOC monitors
+  'https://images.unsplash.com/photo-1639762681057-408e52192e55?w=800&q=80', // zero trust/lock
+  'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80', // enterprise/trophy
+];
+
+const LEVEL_COMPLETE_IMAGES = [
+  'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=800&q=80',
+  'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80',
+  'https://images.unsplash.com/photo-1551808525-51a94da548ce?w=800&q=80',
+  'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=800&q=80',
+  'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80',
+];
+
+// Question-specific images (topic-matched)
+const Q_IMAGES = [
+  // Level 1
+  [
+    {url:'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=700&q=80',tag:'Information Security Fundamentals'},
+    {url:'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=80',tag:'Human Factor in Cybersecurity'},
+    {url:'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=700&q=80',tag:'Phishing Attack Vectors'},
+    {url:'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=700&q=80',tag:'System Vulnerabilities'},
+    {url:'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=700&q=80',tag:'Patch Management Process'},
+    {url:'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=700&q=80',tag:'Denial of Service Attacks'},
+    {url:'https://images.unsplash.com/photo-1633265486501-0cf524a07213?w=700&q=80',tag:'Principle of Least Privilege'},
+  ],
+  // Level 2
+  [
+    {url:'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=700&q=80',tag:'Firewall Technology'},
+    {url:'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=700&q=80',tag:'Packet Filtering Rules'},
+    {url:'https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=700&q=80',tag:'DMZ Network Architecture'},
+    {url:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80',tag:'Stateful vs Stateless Inspection'},
+    {url:'https://images.unsplash.com/photo-1629654297299-c8506221ca97?w=700&q=80',tag:'Firewall Rule Management'},
+    {url:'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=700&q=80',tag:'HTTPS & Port Security'},
+    {url:'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700&q=80',tag:'Web Application Firewall'},
+  ],
+  // Level 3
+  [
+    {url:'https://images.unsplash.com/photo-1551808525-51a94da548ce?w=700&q=80',tag:'Security Operations Center'},
+    {url:'https://images.unsplash.com/photo-1551434678-e076c223a692?w=700&q=80',tag:'SIEM Platform'},
+    {url:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=700&q=80',tag:'Indicators of Compromise'},
+    {url:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700&q=80',tag:'Incident Response Lifecycle'},
+    {url:'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&q=80',tag:'Threat Intelligence Feeds'},
+    {url:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=80',tag:'MITRE ATT&CK Framework'},
+    {url:'https://images.unsplash.com/photo-1573495627361-d9b87960b12d?w=700&q=80',tag:'SOC Alert Triage'},
+  ],
+  // Level 4
+  [
+    {url:'https://images.unsplash.com/photo-1639762681057-408e52192e55?w=700&q=80',tag:'Zero Trust Architecture'},
+    {url:'https://images.unsplash.com/photo-1560732488-6b0df240254a?w=700&q=80',tag:'Micro-Segmentation'},
+    {url:'https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=700&q=80',tag:'Multi-Factor Authentication'},
+    {url:'https://images.unsplash.com/photo-1633265486501-0cf524a07213?w=700&q=80',tag:'Identity & Access Management'},
+    {url:'https://images.unsplash.com/photo-1510511459019-5dda7724fd87?w=700&q=80',tag:'Policy Decision Point'},
+    {url:'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&q=80',tag:'Continuous Validation'},
+    {url:'https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=700&q=80',tag:'Endpoint Security Posture'},
+  ],
+  // Level 5
+  [
+    {url:'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=700&q=80',tag:'Cyber Resilience Strategy'},
+    {url:'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=700&q=80',tag:'Recovery Time Objective'},
+    {url:'https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=700&q=80',tag:'Business Impact Analysis'},
+    {url:'https://images.unsplash.com/photo-1551808525-51a94da548ce?w=700&q=80',tag:'RPO vs RTO Framework'},
+    {url:'https://images.unsplash.com/photo-1573495627361-d9b87960b12d?w=700&q=80',tag:'Tabletop Exercise Simulation'},
+    {url:'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=700&q=80',tag:'NIST Cybersecurity Framework'},
+    {url:'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=80',tag:'Proactive Threat Hunting'},
+  ],
+];
+
+// ════════════════════ LEVEL DATA ════════════════════
+const LEVELS = [
+  {num:1,name:"Vulnerable Startup",icon:"🔓",desc:"You're a fresh startup with zero security posture. Threats are everywhere. Answer correctly to establish your first defenses and survive."},
+  {num:2,name:"Basic Firewall Setup",icon:"🔥",desc:"You've deployed a firewall. Now understand how to configure and defend it against common network intrusions and attacks."},
+  {num:3,name:"SOC Established",icon:"🖥️",desc:"Your Security Operations Center is live. Monitor threats, analyze logs, and respond to incidents in real time."},
+  {num:4,name:"Zero Trust Architecture",icon:"🔐",desc:"Never trust, always verify. Implement Zero Trust principles across your entire digital infrastructure to stop lateral movement."},
+  {num:5,name:"Cyber Resilient Enterprise",icon:"🏰",desc:"The final frontier. Prove mastery across all cybersecurity domains to achieve full enterprise resilience and defend the nation."},
+];
+
+// ════════════════════ QUESTIONS ════════════════════
+const QS = [
+  // Level 1 – Vulnerable Startup
+  [
+    {q:"What does the CIA Triad stand for in information security?",opts:["Confidentiality, Integrity, Availability","Central Intelligence Agency","Cyber Incident Analysis","Classified Information Access"],ans:0,diff:"easy",exp:"The CIA Triad (Confidentiality, Integrity, Availability) is the foundational model for information security — ensuring data is protected, accurate, and accessible."},
+    {q:"Which of the following is widely considered the weakest link in cybersecurity?",opts:["Outdated antivirus","Human error and social engineering","Weak firewall rules","Unencrypted databases"],ans:1,diff:"easy",exp:"Humans are consistently the weakest link — phishing, social engineering, and honest mistakes cause the vast majority of security breaches worldwide."},
+    {q:"What is phishing?",opts:["A network port scanning method","Fraudulent deception to steal sensitive information","A form of denial-of-service attack","A type of rootkit malware"],ans:1,diff:"easy",exp:"Phishing uses deceptive emails, messages, or websites to trick users into revealing credentials or clicking malicious links."},
+    {q:"In cybersecurity, what is a 'vulnerability'?",opts:["An active cyberattack in progress","A security policy document","A weakness in a system that can be exploited","A type of encrypted password"],ans:2,diff:"easy",exp:"A vulnerability is a flaw or weakness in a system's design, implementation, or operation that a threat actor could exploit to gain unauthorized access."},
+    {q:"What does 'patch management' mean in cybersecurity practice?",opts:["Configuring network switches","Updating software to fix known security flaws","Creating encrypted backups","Monitoring user login activity"],ans:1,diff:"medium",exp:"Patch management involves regularly updating software to address known vulnerabilities before attackers can exploit them — it's one of the most effective defenses."},
+    {q:"What type of attack floods a system with traffic to make it unavailable to legitimate users?",opts:["SQL Injection","Man-in-the-Middle","Denial of Service (DoS)","Cross-Site Scripting (XSS)"],ans:2,diff:"medium",exp:"A DoS attack exhausts system resources by overwhelming them with traffic. A DDoS (Distributed DoS) uses many compromised machines simultaneously."},
+    {q:"Which security principle ensures users only receive the minimum access required to perform their job?",opts:["Defense in Depth","Principle of Least Privilege","Zero Trust","Separation of Duties"],ans:1,diff:"hard",exp:"The Principle of Least Privilege (PoLP) minimizes attack surface by ensuring accounts hold only the permissions strictly required for their role — limiting blast radius if compromised."},
+  ],
+  // Level 2 – Basic Firewall Setup
+  [
+    {q:"What is the primary function of a firewall in network security?",opts:["Encrypt all data in transit","Monitor and control incoming/outgoing network traffic","Scan for malware on endpoints","Compress network packets"],ans:1,diff:"easy",exp:"A firewall acts as a barrier between trusted and untrusted networks, filtering traffic based on predefined security rules to allow or deny connections."},
+    {q:"What does a packet-filtering firewall primarily examine?",opts:["Email content and attachments","Packet headers such as IP addresses and port numbers","Application-layer HTTP payloads","User behavior patterns"],ans:2,diff:"easy",exp:"Packet-filtering firewalls inspect packet headers (source/destination IP, port, protocol) against ACL rules to allow or deny traffic at the network layer."},
+    {q:"What is a DMZ (Demilitarized Zone) in network architecture?",opts:["A restricted internal admin segment","A subnet hosting public-facing services, isolated from the internal network","An encrypted VPN endpoint","A security audit logging system"],ans:1,diff:"easy",exp:"A DMZ is a perimeter network segment hosting public-facing services (web servers, mail servers) that separates them from the trusted internal network."},
+    {q:"What is the key difference between stateful and stateless firewalls?",opts:["Stateful only processes TCP; stateless handles UDP only","Stateful tracks connection context; stateless examines each packet independently","They are functionally identical","Stateless firewalls are always more secure"],ans:1,diff:"medium",exp:"Stateful firewalls maintain session awareness — tracking active connections. Stateless firewalls apply rules to each packet in isolation, without connection context."},
+    {q:"Which firewall rule action drops a packet AND sends an error notification back to the sender?",opts:["DROP","ACCEPT","REJECT","LOG"],ans:2,diff:"medium",exp:"REJECT drops the packet AND sends an ICMP error/TCP RST to the source. DROP silently discards the packet with no notification — useful for stealthy defense."},
+    {q:"What is TCP port 443 used for?",opts:["FTP file transfers","Plain HTTP web traffic","HTTPS encrypted web traffic","SSH remote administration"],ans:2,diff:"medium",exp:"Port 443 is the standard port for HTTPS (HTTP over TLS/SSL), providing encrypted, authenticated communication between browsers and web servers."},
+    {q:"What type of firewall operates at the application layer and inspects HTTP/HTTPS content for threats?",opts:["Packet-filtering firewall","Stateful inspection firewall","Web Application Firewall (WAF)","Circuit-level gateway"],ans:2,diff:"hard",exp:"A WAF operates at OSI Layer 7, analyzing HTTP/HTTPS traffic patterns to detect and block application-level attacks including SQL injection, XSS, and CSRF."},
+  ],
+  // Level 3 – SOC Established
+  [
+    {q:"What is a Security Operations Center (SOC)?",opts:["A redundant data backup center","A team and facility for continuously monitoring, detecting, and responding to cybersecurity threats","A dedicated hardware intrusion detection appliance","A compliance certification authority"],ans:1,diff:"easy",exp:"A SOC is a centralized unit combining people, processes, and technology to provide 24/7 monitoring, threat detection, analysis, and incident response."},
+    {q:"What does SIEM stand for in cybersecurity?",opts:["Security Information and Event Management","System Integrity and Error Monitoring","Secure Infrastructure Event Module","Security Incident Escalation Model"],ans:0,diff:"easy",exp:"SIEM (Security Information and Event Management) collects and aggregates log data across the network, providing real-time correlation, alerting, and analytics."},
+    {q:"What is an Indicator of Compromise (IoC)?",opts:["A security compliance checklist","Forensic evidence that a system may have been breached","A type of symmetric encryption key","A firewall access control list entry"],ans:1,diff:"easy",exp:"IoCs are forensic artifacts — malicious IP addresses, unusual file hashes, abnormal traffic patterns — that suggest a system has been or is being compromised."},
+    {q:"In incident response, what does the SANS PICERL model stand for?",opts:["Phases of encryption lifecycle","Preparation, Identification, Containment, Eradication, Recovery, Lessons Learned","A malware classification taxonomy","A network protocol reference stack"],ans:1,diff:"medium",exp:"PICERL is the SANS incident response lifecycle: Preparation → Identification → Containment → Eradication → Recovery → Lessons Learned — the industry standard IR framework."},
+    {q:"What is the primary purpose of a threat intelligence feed in a SOC environment?",opts:["Automatically patching all vulnerabilities","Providing current information about known threats, attacker TTPs, and malicious indicators","Generating automated compliance reports","Archiving and compressing log data"],ans:1,diff:"medium",exp:"Threat intelligence feeds deliver current data on attacker tactics, known malicious IPs/domains, and emerging campaigns — enriching SOC alert context and detection."},
+    {q:"What does the MITRE ATT&CK framework provide to security teams?",opts:["Automated incident response playbooks","A knowledge base of real-world adversary tactics, techniques, and procedures (TTPs)","A standardized firewall configuration guide","A list of certified security product vendors"],ans:1,diff:"medium",exp:"MITRE ATT&CK is a globally accessible matrix of known adversary TTPs derived from real-world threat intelligence, used for detection engineering and threat modeling."},
+    {q:"What is the key difference between a True Positive and a False Positive in SOC alert triage?",opts:["True positive is low severity; false positive is high severity","True positive is a real threat correctly flagged; false positive is a benign event incorrectly flagged as malicious","Both terms mean the same thing","True positives always require escalation; false positives are ignored"],ans:1,diff:"hard",exp:"True Positives = genuine threats correctly detected. False Positives = legitimate activity mistakenly flagged. High false positive rates cause alert fatigue and missed real threats."},
+  ],
+  // Level 4 – Zero Trust Architecture
+  [
+    {q:"What is the foundational principle of Zero Trust Architecture?",opts:["Automatically trust all traffic inside the corporate network","Never trust, always verify — regardless of network location","Block all connections from external networks","Only authenticate users at the network perimeter"],ans:1,diff:"easy",exp:"Zero Trust operates on 'never trust, always verify' — no user, device, or network segment is inherently trusted. Every access request is continuously authenticated and authorized."},
+    {q:"What does micro-segmentation accomplish in a Zero Trust network?",opts:["Compresses and deduplicates network packets","Divides the network into isolated zones to prevent lateral movement","Increases total network throughput","Replaces the need for perimeter firewalls"],ans:1,diff:"easy",exp:"Micro-segmentation creates granular security perimeters around individual workloads, containing breaches and preventing attackers from moving laterally across the environment."},
+    {q:"Which authentication approach is considered strongest for Zero Trust environments?",opts:["Single-factor password authentication","Biometric authentication alone","Multi-Factor Authentication (MFA)","IP address-based allowlisting"],ans:2,diff:"easy",exp:"MFA requires multiple verification factors (something you know, have, and are), dramatically reducing unauthorized access risk even when credentials are compromised."},
+    {q:"What is the role of Identity and Access Management (IAM) in Zero Trust?",opts:["A network traffic monitoring platform","A framework controlling who accesses which resources, under what conditions, and at what time","An encryption key management standard","A disaster recovery and backup solution"],ans:1,diff:"medium",exp:"IAM manages digital identities and enforces access policies — ensuring users are properly authenticated, authorized only for necessary resources, and continuously validated."},
+    {q:"In Zero Trust Architecture, what does the Policy Decision Point (PDP) do?",opts:["Encrypts all data at rest and in transit","Evaluates access requests against policies and grants or denies access","Monitors overall network bandwidth usage","Manages user password resets and provisioning"],ans:1,diff:"medium",exp:"The PDP evaluates every access request against policies (user identity, device health, behavioral context) and signals the Policy Enforcement Point to allow or block access."},
+    {q:"What does 'continuous validation' mean in a Zero Trust implementation?",opts:["Running weekly automated security vulnerability scans","Re-evaluating user and device trust at every access request, not just at initial login","Renewing TLS certificates on a rolling annual schedule","Forcing all users to re-authenticate every 90 days"],ans:1,diff:"medium",exp:"Continuous validation means trust is re-evaluated at every transaction — accounting for changing risk signals like unusual location, device state changes, or anomalous behavior patterns."},
+    {q:"Which Zero Trust pillar verifies that endpoint devices meet security requirements before granting resource access?",opts:["Identity pillar","Network pillar","Device health and endpoint security pillar","Data classification pillar"],ans:2,diff:"hard",exp:"The Device/Endpoint pillar ensures only compliant, healthy devices access resources — checking OS patch levels, EDR agent presence, disk encryption, and configuration compliance baselines."},
+  ],
+  // Level 5 – Cyber Resilient Enterprise
+  [
+    {q:"How is 'cyber resilience' best defined in enterprise security?",opts:["The ability to completely prevent all cyberattacks","The ability to anticipate, withstand, recover from, and adapt to cyberattacks while maintaining business operations","Installing the latest enterprise antivirus and EDR solutions","Having a dedicated, fully-staffed IT security department"],ans:1,diff:"easy",exp:"Cyber resilience goes beyond prevention — it's the organization's ability to maintain essential functions during attacks, recover rapidly, and continuously adapt its defenses."},
+    {q:"What does RTO stand for in business continuity and disaster recovery planning?",opts:["Recovery Time Objective","Risk Transfer Option","Real-Time Operations threshold","Resilience Testing Output"],ans:0,diff:"easy",exp:"RTO (Recovery Time Objective) is the maximum acceptable duration to restore a system or service after disruption — it directly drives disaster recovery architecture decisions."},
+    {q:"What is the primary goal of a Business Impact Analysis (BIA)?",opts:["Auditing and reviewing user access permissions","Identifying critical business functions and quantifying the impact of their disruption","Generating monthly compliance and audit reports","Testing and validating firewall rule configurations"],ans:1,diff:"easy",exp:"A BIA identifies critical processes, their dependencies, and the operational/financial/reputational impact of disruption — forming the foundation of all continuity planning efforts."},
+    {q:"What is the fundamental difference between RPO and RTO?",opts:["They are the same metric with different names","RPO defines acceptable data loss measured in time; RTO defines the maximum acceptable downtime duration","RPO applies to hardware failures; RTO applies to software failures","RPO is a financial metric; RTO is a purely technical metric"],ans:1,diff:"medium",exp:"RPO (Recovery Point Objective) = maximum acceptable data loss measured in time (determines backup frequency). RTO = maximum acceptable time to restore service after disruption."},
+    {q:"What is a tabletop exercise in enterprise cybersecurity planning?",opts:["A physical security perimeter inspection walkthrough","A facilitated, discussion-based simulation where teams walk through an incident scenario together","A technical penetration testing engagement","A hardware stress test and failure simulation"],ans:1,diff:"medium",exp:"Tabletop exercises are facilitated, scenario-based discussions that test incident response plans and cross-team coordination — without impacting live production systems."},
+    {q:"Which framework provides a comprehensive, risk-based approach to managing enterprise cybersecurity?",opts:["The OSI Network Model","NIST Cybersecurity Framework (CSF)","The TCP/IP Protocol Stack","ITIL IT Service Management Framework"],ans:1,diff:"medium",exp:"The NIST CSF provides a risk-based approach through five core functions: Identify, Protect, Detect, Respond, and Recover — widely adopted as the enterprise cybersecurity standard."},
+    {q:"How does proactive threat hunting fundamentally differ from traditional reactive security monitoring?",opts:["It is identical to signature-based antivirus detection","Analysts proactively search for hidden threats that have evaded automated detection, rather than waiting for system-generated alerts","It consists entirely of automated log analysis using predefined SIEM rules","It refers exclusively to conducting scheduled annual penetration tests"],ans:1,diff:"hard",exp:"Threat hunting is hypothesis-driven — analysts actively search for adversaries that bypassed automated controls using behavioral analysis, rather than passively waiting for SIEM alerts to fire."},
+  ],
+];
+
+// ════════════════════ STATE ════════════════════
+let G = {
+  name:'', level:0, qIdx:0, lives:3,
+  score:0, levelScores:[], answered:false,
+  correctInLevel:0, timeLeft:30, timerInterval:null,
+  timeBonus:true,
+};
+
+const TIMER_MAX = 30;
+const CIRCUMFERENCE = 2 * Math.PI * 23; // 144.5
+
+// ════════════════════ HELPERS ════════════════════
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtScore(n){return Math.round(n).toLocaleString();}
+
+// ════════════════════ LEADERBOARD ════════════════════
+function getLB(){try{return JSON.parse(localStorage.getItem('csLB')||'[]');}catch{return[];}}
+function saveLB(entry){
+  let lb=getLB();lb.push(entry);
+  lb.sort((a,b)=>b.score-a.score);lb=lb.slice(0,20);
+  localStorage.setItem('csLB',JSON.stringify(lb));
+}
+function showLB(){
+  const lb=getLB(),me=G.name;
+  let html='';
+  if(!lb.length){
+    html='<div class="empty-lb">// NO ENTRIES YET — BE THE FIRST TO DEFEND THE NATION</div>';
+  } else {
+    html=`<table class="lb"><thead><tr>
+      <th>#</th><th>Callsign</th><th>Level Reached</th><th>Score</th>
+    </tr></thead><tbody>`;
+    lb.forEach((e,i)=>{
+      const mine=e.name===me;
+      const rc=i<3?`rank-${i+1}`:'';
+      const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1;
+      html+=`<tr class="lb-row ${rc} ${mine?'my-row':''}" style="animation-delay:${i*0.04}s">
+        <td><span class="rn">${medal}</span></td>
+        <td class="pname">${esc(e.name)}</td>
+        <td><span class="lv-tag">LVL ${e.level} · ${LEVELS[Math.min(e.level-1,4)].name}</span></td>
+        <td>${fmtScore(e.score)}</td>
+      </tr>`;
+    });
+    html+='</tbody></table>';
+  }
+  document.getElementById('lb-content').innerHTML=html;
+  show('screen-leaderboard');
+}
+
+// ════════════════════ GAME FLOW ════════════════════
+function startGame(){
+  const n=document.getElementById('nameInput').value.trim();
+  if(!n){
+    const inp=document.getElementById('nameInput');
+    inp.style.borderColor='var(--red)';
+    inp.focus();
+    setTimeout(()=>inp.style.borderColor='',2000);
+    return;
+  }
+  G={name:n,level:0,qIdx:0,lives:3,score:0,levelScores:[],answered:false,correctInLevel:0,timeLeft:TIMER_MAX,timerInterval:null,timeBonus:true};
+  showLevelIntro();
+}
+
+function showLevelIntro(){
+  stopTimer();
+  const lv=LEVELS[G.level];
+  document.getElementById('intro-lvnum').textContent=`LEVEL ${lv.num}`;
+  document.getElementById('intro-name').textContent=lv.name;
+  document.getElementById('intro-desc').textContent=lv.desc;
+  document.getElementById('intro-img').src=LEVEL_IMAGES[G.level];
+  show('screen-level-intro');
+}
+
+function beginLevel(){
+  G.qIdx=0; G.correctInLevel=0;
+  updateHeader();
+  show('screen-quiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  stopTimer();
+  const q=QS[G.level][G.qIdx];
+  G.answered=false;
+
+  // Progress
+  document.getElementById('prog-bar').style.width=(G.qIdx/7*100)+'%';
+
+  // Meta
+  document.getElementById('q-counter').textContent=`Question ${G.qIdx+1} / 7`;
+  const dp=document.getElementById('diff-pill');
+  dp.textContent=q.diff.toUpperCase();
+  dp.className=`diff-pill diff-${q.diff}`;
+
+  // Image
+  const qi=Q_IMAGES[G.level][G.qIdx];
+  document.getElementById('q-img').src=qi.url;
+  document.getElementById('q-img-tag').textContent=qi.tag;
+
+  // Question text
+  document.getElementById('q-text').textContent=q.q;
+
+  // Options
+  const grid=document.getElementById('opts-grid');
+  grid.innerHTML='';
+  ['A','B','C','D'].forEach((l,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn';
+    btn.innerHTML=`<span class="opt-letter">${l}</span><span>${esc(q.opts[i])}</span>`;
+    btn.onclick=()=>pickAnswer(i,btn);
+    grid.appendChild(btn);
+  });
+
+  // Reset UI
+  document.getElementById('feedback').className='feedback';
+  document.getElementById('feedback').innerHTML='';
+  document.getElementById('timeout-banner').className='timeout-banner';
+  document.getElementById('next-wrap').className='next-wrap';
+
+  // Start timer
+  G.timeLeft=TIMER_MAX;
+  G.timeBonus=true;
+  tickTimer();
+  G.timerInterval=setInterval(tickTimer,100);
+}
+
+// ════════════════════ TIMER ════════════════════
+function tickTimer(){
+  if(G.answered)return;
+  G.timeLeft=Math.max(0,G.timeLeft-0.1);
+  const pct=G.timeLeft/TIMER_MAX;
+  const num=Math.ceil(G.timeLeft);
+
+  // ring
+  const ring=document.getElementById('timer-ring');
+  const offset=CIRCUMFERENCE*(1-pct);
+  ring.style.strokeDashoffset=offset;
+  const color=pct>0.5?'#00e5ff':pct>0.25?'#ffcc00':'#ff2d55';
+  ring.style.stroke=color;
+
+  // number
+  document.getElementById('timer-num').textContent=num;
+  document.getElementById('timer-num').style.color=color;
+
+  // bar
+  document.getElementById('timer-bar').style.width=(pct*100)+'%';
+  document.getElementById('timer-bar').style.background=
+    pct>0.5?'linear-gradient(90deg,#00ff9d,#00e5ff)':
+    pct>0.25?'linear-gradient(90deg,#ffcc00,#ff9900)':
+    'linear-gradient(90deg,#ff2d55,#ff6b6b)';
+
+  if(G.timeLeft<=0) timeUp();
+}
+
+function stopTimer(){
+  clearInterval(G.timerInterval);
+  G.timerInterval=null;
+}
+
+function timeUp(){
+  stopTimer();
+  if(G.answered)return;
+  G.answered=true;
+  const q=QS[G.level][G.qIdx];
+  document.querySelectorAll('.opt-btn').forEach(b=>b.disabled=true);
+  document.querySelectorAll('.opt-btn')[q.ans].classList.add('correct');
+  document.getElementById('timeout-banner').className='timeout-banner vis';
+  // Lose a life on timeout
+  G.lives--;
+  updateLives();
+  if(G.lives<=0){setTimeout(gameOver,1400);return;}
+  document.getElementById('next-wrap').className='next-wrap vis';
+}
+
+// ════════════════════ ANSWER ════════════════════
+function pickAnswer(chosen,btn){
+  if(G.answered)return;
+  G.answered=true;
+  stopTimer();
+
+  const q=QS[G.level][G.qIdx];
+  const allBtns=document.querySelectorAll('.opt-btn');
+  allBtns.forEach(b=>b.disabled=true);
+
+  const fb=document.getElementById('feedback');
+  const elapsed=TIMER_MAX-G.timeLeft;
+  const timeBonus=Math.max(0,Math.round((G.timeLeft/TIMER_MAX)*50));
+
+  if(chosen===q.ans){
+    btn.classList.add('correct');
+    G.correctInLevel++;
+    const base=q.diff==='easy'?100:q.diff==='medium'?200:350;
+    const total=base+timeBonus;
+    G.score+=total;
+    document.getElementById('hdr-score').textContent=fmtScore(G.score);
+    fb.className='feedback vis ok';
+    fb.innerHTML=`<strong>✓ Correct! +${base} pts ${timeBonus>0?'<span style="color:var(--amber)">+'+timeBonus+' speed bonus</span>':''}</strong><br>${q.exp}`;
+    burst(btn,'#00ff9d');
+  } else {
+    btn.classList.add('wrong');
+    allBtns[q.ans].classList.add('correct');
+    G.lives--;
+    updateLives();
+    fb.className='feedback vis err';
+    fb.innerHTML=`<strong style="color:var(--red)">✗ Incorrect.</strong><br>${q.exp}`;
+    document.getElementById('q-card')?
+      document.querySelector('.q-card').classList.add('shake'):null;
+    setTimeout(()=>document.querySelector('.q-card')&&document.querySelector('.q-card').classList.remove('shake'),400);
+    if(G.lives<=0){setTimeout(gameOver,1400);return;}
+  }
+
+  document.getElementById('next-wrap').className='next-wrap vis';
+}
+
+function nextQ(){
+  G.qIdx++;
+  if(G.qIdx>=7) levelComplete();
+  else renderQuestion();
+}
+
+// ════════════════════ HEADER ════════════════════
+function updateHeader(){
+  const lv=LEVELS[G.level];
+  document.getElementById('hdr-lvl').textContent=`Level ${lv.num}: ${lv.name}`;
+  document.getElementById('hdr-score').textContent=fmtScore(G.score);
+  updateLives();
+}
+
+function updateLives(){
+  const row=document.getElementById('lives-row');
+  row.innerHTML='';
+  for(let i=0;i<3;i++){
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('class','heart-icon'+(i>=G.lives?' lost':''));
+    svg.innerHTML=`<path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="${i<G.lives?'#ff2d55':'#333'}"/>`;
+    row.appendChild(svg);
+  }
+}
+
+// ════════════════════ LEVEL COMPLETE ════════════════════
+function levelComplete(){
+  stopTimer();
+  const lv=LEVELS[G.level];
+  const c=G.correctInLevel;
+  const stars=c>=6?'⭐⭐⭐':c>=4?'⭐⭐':'⭐';
+  document.getElementById('cmp-icon').textContent=lv.icon;
+  document.getElementById('stars').textContent=stars;
+  document.getElementById('cmp-img').src=LEVEL_COMPLETE_IMAGES[G.level];
+  const nb=document.getElementById('btn-next-lvl');
+  if(G.level>=4) nb.textContent='FINISH MISSION 🏆';
+  else nb.textContent=`NEXT: ${LEVELS[G.level+1].name} →`;
+  document.getElementById('cmp-breakdown').innerHTML=`
+    <div class="bd-row"><span>Level</span><span class="val">${lv.num}: ${lv.name}</span></div>
+    <div class="bd-row"><span>Correct</span><span class="val">${c} / 7</span></div>
+    <div class="bd-row"><span>Lives Left</span><span class="val">${G.lives} / 3</span></div>
+    <div class="bd-row"><span>Total Score</span><span class="val">${fmtScore(G.score)}</span></div>
+  `;
+  G.levelScores.push({level:lv.num,correct:c});
+  show('screen-level-complete');
+}
+
+function goNext(){
+  G.level++;
+  if(G.level>=5) winGame();
+  else showLevelIntro();
+}
+
+// ════════════════════ GAME OVER ════════════════════
+function gameOver(){
+  stopTimer();
+  const lv=LEVELS[Math.min(G.level,4)];
+  document.getElementById('go-msg').textContent=`Breached at Level ${lv.num}: ${lv.name}. The digital nation has fallen.`;
+  document.getElementById('go-breakdown').innerHTML=`
+    <div class="bd-row"><span>Level Reached</span><span class="val">${lv.num}</span></div>
+    <div class="bd-row"><span>Final Score</span><span class="val">${fmtScore(G.score)}</span></div>
+  `;
+  saveLB({name:G.name,score:G.score,level:lv.num,date:new Date().toISOString()});
+  show('screen-gameover');
+}
+
+// ════════════════════ WIN ════════════════════
+function winGame(){
+  stopTimer();
+  document.getElementById('win-score').textContent=fmtScore(G.score);
+  let bhtml='';
+  G.levelScores.forEach(ls=>{
+    bhtml+=`<div class="bd-row"><span>Level ${ls.level}: ${LEVELS[ls.level-1].name}</span><span class="val">${ls.correct}/7 correct</span></div>`;
+  });
+  bhtml+=`<div class="bd-row" style="border-top:1px solid var(--cyan);margin-top:4px;padding-top:8px;"><span>TOTAL SCORE</span><span class="val" style="font-size:1.15rem;">${fmtScore(G.score)}</span></div>`;
+  document.getElementById('win-breakdown').innerHTML=bhtml;
+  saveLB({name:G.name,score:G.score,level:5,date:new Date().toISOString()});
+  show('screen-win');
+}
+
+function restartGame(){
+  document.getElementById('nameInput').value=G.name;
+  show('screen-landing');
+}
+
+// ════════════════════ PARTICLES ════════════════════
+function burst(btn,color){
+  const r=btn.getBoundingClientRect();
+  const cx=r.left+r.width/2, cy=r.top+r.height/2;
+  for(let i=0;i<14;i++){
+    const p=document.createElement('div');
+    p.className='pt';
+    p.style.left=cx+'px'; p.style.top=cy+'px';
+    p.style.background=color;
+    const ang=(i/14)*Math.PI*2;
+    const dist=50+Math.random()*70;
+    p.style.setProperty('--dx',Math.cos(ang)*dist+'px');
+    p.style.setProperty('--dy',Math.sin(ang)*dist+'px');
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),1000);
+  }
+}
+
+// ════════════════════ KEYBOARD ════════════════════
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')startGame();});
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('screen-quiz').classList.contains('active')&&!G.answered){
+    const map={'1':0,'2':1,'3':2,'4':3,'a':0,'b':1,'c':2,'d':3};
+    const k=e.key.toLowerCase();
+    if(k in map){
+      const btns=document.querySelectorAll('.opt-btn');
+      if(btns[map[k]]) btns[map[k]].click();
+    }
+  }
+  if(document.getElementById('screen-quiz').classList.contains('active')&&G.answered&&e.key==='Enter'){
+    const nw=document.getElementById('next-wrap');
+    if(nw.classList.contains('vis')) nextQ();
+  }
+});
+</script>
+</body>
+</html>
